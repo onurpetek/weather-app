@@ -16,21 +16,32 @@
       <a href="hakkinda.html">Hakkında</a>
     </nav>
   </header>
-  <main>
+<main>
   <section>
     <h2>5 Günlük Tahmin</h2>
+    <form id="tahmin-formu">
+      <label for="tahmin-sehir">Şehir adı</label>
+      <input type="text" id="tahmin-sehir" name="tahmin-sehir" placeholder="Örn. Amasya">
+      <button type="submit">Tahmini Getir</button>
+    </form>
+    <p id="tahmin-hata" class="hata" hidden></p>
+    <h3 id="tahmin-baslik"></h3>
     <table id="tahmin-tablosu">
       <thead>
-        <tr><th>Tarih</th><th>Sıcaklık</th><th>Durum</th><th>Nem</th></tr>
+        <tr>
+          <th>Tarih</th>
+          <th>Sıcaklık</th>
+          <th>Durum</th>
+          <th>Nem</th>
+        </tr>
       </thead>
       <tbody></tbody>
     </table>
   </section>
-  </main>
+</main>
   <footer>
     <p>© 2026 Petek Weather App</p>
   </footer>
-
   <script src="config.js"></script>
   <script src="js/script.js"></script>
 </body>

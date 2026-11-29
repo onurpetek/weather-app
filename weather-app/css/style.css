@@ -148,3 +148,67 @@ footer {
   background: #fee2e2;
   border-radius: 10px;
 }
+
+#tahmin-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#tahmin-formu label {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+
+#tahmin-formu input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#tahmin-formu button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#tahmin-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+#tahmin-baslik {
+  margin: 16px 0 8px;
+  color: var(--koyu-renk);
+}
+
+#tahmin-tablosu {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: var(--kose);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+}
+
+#tahmin-tablosu th,
+#tahmin-tablosu td {
+  padding: 12px;
+  text-align: center;
+}
+
+#tahmin-tablosu th {
+  color: #ffffff;
+  background: var(--koyu-renk);
+}
+
+#tahmin-tablosu tbody tr:nth-child(even) {
+  background: var(--arka-plan);
+}
