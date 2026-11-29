@@ -22,7 +22,7 @@
 HTML, CSS (Flexbox/Grid), JavaScript, OpenWeatherMap API, localStorage
 
 ## Geliştirme Durumu
-Proje 9 haftalık bir plana göre geliştiriliyor. Şu an 1. hafta tamamlandı (proje iskeleti).
+Proje 9 haftalık bir plana göre geliştiriliyor. Şu an 5. hafta tamamlandı.
 
 ## Öğrenci
 Onur Petek
