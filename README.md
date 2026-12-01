@@ -18,9 +18,6 @@
 | ayarlar.html | Birim ve varsayılan şehir |
 | hakkinda.html | Proje bilgisi, geri bildirim formu |
 
-## Kullanılan Teknolojiler
-HTML, CSS (Flexbox/Grid), JavaScript, OpenWeatherMap API, localStorage
-
 ## Geliştirme Durumu
 Proje 9 haftalık bir plana göre geliştiriliyor. Şu an 5. hafta tamamlandı.
 
@@ -28,3 +25,5 @@ Proje 9 haftalık bir plana göre geliştiriliyor. Şu an 5. hafta tamamlandı.
 Onur Petek
 
 BLM2537 Ağ Tabanlı Programlamaya Giriş – Dönem Projesi (2026–2027 Güz)
+
+Drive linki: https://drive.google.com/drive/u/0/folders/1YGgq5Iv_KsdhLXW7c-kjwxIOhMtI75EZ
