@@ -47,7 +47,7 @@ nav a:hover {
 
 
 main {
-  flex: 1;
+  flex: 1; /* main header ve footerdan arta kalan boşlukları doldurur*/
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -58,7 +58,7 @@ main {
 }
 
 h2 {
-  margin: 0 0 12px;
+  margin: 0 0 12px; /*marign bottomda yazılabilirdi*/
   color: var(--koyu-renk);
 }
 
@@ -69,12 +69,12 @@ h2 {
 }
 
 #arama-formu label {
-  flex-basis: 100%;
+  flex-basis: 100%; /* o satırı tamamen kapla*/
   font-weight: bold;
 }
 
 #arama-formu input {
-  flex: 1;
+  flex: 1; /*satırdaki boş yerleri doldur*/
   min-width: 160px;
   padding: 12px 14px;
   font-size: 1rem;
@@ -97,7 +97,7 @@ h2 {
 }
 
 #hava-karti {
-  padding: 24px;
+  padding: 24px;/*padding:24px 24px 24px 24px ile aynı şeydir*/
   text-align: center;
   background: #ffffff;
   border-radius: var(--kose);
@@ -122,8 +122,8 @@ h2 {
 }
 
 .detaylar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: grid; /*ızgara düzeni açar*/
+  grid-template-columns: 1fr 1fr; /*ve iki tane değer olacağı için iki tane fr yazılır 2 sütun dolarsa alt satıra geçer*/
   gap: 12px;
 }
 

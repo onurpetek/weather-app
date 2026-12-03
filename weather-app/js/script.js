@@ -4,11 +4,11 @@ const aramaFormu = document.getElementById("arama-formu");
 const sehirInput = document.getElementById("sehir");
 const hataMesaji = document.getElementById("hata-mesaji");
 
-async function havaDurumuGetir(sehir) {
+async function havaDurumuGetir(sehir) { /* zamanlı*/ 
   const url = `${API_URL}?q=${encodeURIComponent(sehir)}&appid=${API_KEY}&units=metric&lang=tr`;
-
+  /* stringleri birleştirmek zorunda kalmazsın q=aranacak şehir,component:güvenle bozulmadan iletilir*/
   const cevap = await fetch(url);
-
+  /*fecth(url) veri getirir */
   if (!cevap.ok) {
     if (cevap.status === 404) {
       throw new Error("Şehir bulunamadı. Adı doğru yazdığınızdan emin olun.");
@@ -19,17 +19,20 @@ async function havaDurumuGetir(sehir) {
     throw new Error("Veri alınamadı. Lütfen daha sonra tekrar deneyin.");
   }
 
-  return await cevap.json();
+  return await cevap.json();/* verileri metin olarak düzenli bir şekilde saklamak ve göndermek için kullanılır json*/
 }
-
+/*fetch(url) ile sunucuya istek gönderiyoruz
+Sunucu cevap olarak bir JSON metni yolluyor
+cevap.json() bu metni JavaScript nesnesine çeviriyor ve bu nesne veri oluyor
+weather o nesnenin içindeki alanlardan biri adını OpenWeatherMap belirlemiştir. */
 
 function kartiGuncelle(veri) {
-  const aciklama = veri.weather[0].description;
+  const aciklama = veri.weather[0].description; 
 
   document.getElementById("sehir-adi").textContent = veri.name;
   document.getElementById("sicaklik").textContent = Math.round(veri.main.temp) + " °C";
   document.getElementById("aciklama").textContent =
-    aciklama.charAt(0).toUpperCase() + aciklama.slice(1);
+    aciklama.charAt(0).toUpperCase() + aciklama.slice(1);/*slice :ilk harften sonrası olduğu gibi yazılır */
   document.getElementById("nem").textContent = "Nem: " + veri.main.humidity + "%";
   document.getElementById("ruzgar").textContent = "Rüzgar: " + veri.wind.speed + " m/s";
 }
@@ -44,11 +47,11 @@ function hataTemizle() {
   hataMesaji.hidden = true;
 }
 
-if (aramaFormu) {
+if (aramaFormu) { /*enter a bastığımzda yapılan olaylar */
   aramaFormu.addEventListener("submit", async function (olay) {
-    olay.preventDefault();
+    olay.preventDefault();/*sayfayı yenilemeyi engeller */
 
-    const sehir = sehirInput.value.trim();
+    const sehir = sehirInput.value.trim();/*trim baştaki sondaki boşlukları siler */
 
     if (sehir === "") {
       hataGoster("Lütfen bir şehir adı yazın.");
@@ -62,7 +65,7 @@ if (aramaFormu) {
       const veri = await havaDurumuGetir(sehir);
       kartiGuncelle(veri);
     } catch (hata) {
-      if (hata instanceof TypeError) {
+      if (hata instanceof TypeError) {/*instanceof TypeError: fetch, internet yoksa ya da sunucuya hiç ulaşılamıyorsa TypeError fırlatır. Bu yüzden bu tür hata gelirse "İnternet bağlantınızı kontrol edin." yazılır. */
         hataGoster("İnternet bağlantınızı kontrol edin.");
       } else {
         hataGoster(hata.message);
@@ -74,7 +77,7 @@ if (aramaFormu) {
 
 // tahmin.html nin 
 
-const TAHMIN_URL = "https://api.openweathermap.org/data/2.5/forecast";
+const TAHMIN_URL = "https://api.openweathermap.org/data/2.5/forecast";/*forecast tahmini hava durumu 3 saatte bir yenilenir */
 
 const tahminFormu = document.getElementById("tahmin-formu");
 const tahminTablosu = document.getElementById("tahmin-tablosu");
@@ -97,23 +100,24 @@ async function tahminGetir(sehir) {
   }
 
   return await cevap.json();
+  /*Hata yoksa gelen JSON'u JavaScript nesnesine çevirir ve fonksiyonu çağırana geri veriyor */
 }
 
-function tabloyuDoldur(liste) {
+function tabloyuDoldur(liste) { /*liste tahmin JSON undaki veri.list dizisidir */
   const govde = tahminTablosu.querySelector("tbody");
-  govde.innerHTML = "";   // eski satirları temizler
+  govde.innerHTML = "";   // eski satirları temizler temizlenmezse önceki şehrin verilerini gösteriri
 
   // Apı 3 saatte bir veri veriyor
   const gunlukler = liste.filter(function (oge) {
-    return oge.dt_txt.includes("12:00:00");
+    return oge.dt_txt.includes("12:00:00");//tabloda günde tek satır istedğim için sadece 12 dekini alıyorum
   });
 
-  gunlukler.forEach(function (oge) {
+  gunlukler.forEach(function (oge) { //forEach listedeki her eleman için kodu bir kez çalıştırır createElement("tr"):boş bir tablo satırı oluşturur.
     const satir = document.createElement("tr");
 
     const tarih = new Date(oge.dt * 1000).toLocaleDateString("tr-TR", {
       weekday: "long",
-      day: "numeric",
+      day: "numeric", //oge.dt unix zamanı damgasıdır date milisanşye beklediği için *1000 yapılır
       month: "long"
     });
     const aciklama = oge.weather[0].description;
@@ -125,19 +129,19 @@ function tabloyuDoldur(liste) {
       "%" + oge.main.humidity
     ];
 
-    degerler.forEach(function (metin) {
+    degerler.forEach(function (metin) { //hücreleri satıra ekleme
       const hucre = document.createElement("td");
       hucre.textContent = metin;
       satir.appendChild(hucre);
     });
 
-    govde.appendChild(satir);
+    govde.appendChild(satir); //satırı tabloya ekleme
   });
 }
 
 if (tahminFormu) {
   tahminFormu.addEventListener("submit", async function (olay) {
-    olay.preventDefault();
+    olay.preventDefault(); //sayfanın yeniden yüklenmesini engeller
 
     const sehir = document.getElementById("tahmin-sehir").value.trim();
 
@@ -151,7 +155,7 @@ if (tahminFormu) {
 
     try {
       const veri = await tahminGetir(sehir);
-      tahminBaslik.textContent = veri.city.name + " için 5 günlük tahmin";
+      tahminBaslik.textContent = veri.city.name + " için 5 günlük tahmin";//veri.city.name JSONdaki city nesnesinin içindeki şehir adıdır
       tabloyuDoldur(veri.list);
     } catch (hata) {
       if (hata instanceof TypeError) {
