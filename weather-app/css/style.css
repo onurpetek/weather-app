@@ -212,3 +212,87 @@ footer {
 #tahmin-tablosu tbody tr:nth-child(even) {
   background: var(--arka-plan);
 }
+
+/*Hafta 6: favori formu ve listesi */
+#favori-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#favori-formu label {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+
+#favori-formu input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#favori-formu button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#favori-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+#favori-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#favori-listesi li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border-radius: var(--kose);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+}
+
+.favori-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.favori-bilgi small {
+  color: var(--soluk-yazi);
+}
+
+.sil-butonu {
+  padding: 8px 16px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sil-butonu:hover {
+  background: #fecaca;
+}
+
+#favori-listesi .bos-liste {
+  justify-content: center;
+  color: var(--soluk-yazi);
+}

@@ -29,4 +29,4 @@ HTML, CSS, JavaScript, OpenWeatherMap API, localStorage
 ## Ders
 BLM2537 Ağ Tabanlı Programlamaya Giriş – Dönem Projesi (2026–2027 Güz)
 
-Ad Soyad – Öğrenci No
+Onur PETEK  25290241

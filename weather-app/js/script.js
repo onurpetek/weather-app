@@ -167,3 +167,122 @@ if (tahminFormu) {
     }
   });
 }
+
+// Hafta 6: favori şehirler ekleme, listeleme, silme ve localStorage (favoriler.html)
+
+const FAVORI_ANAHTARI = "favoriler";
+
+const favoriFormu = document.getElementById("favori-formu");
+const favoriListesi = document.getElementById("favori-listesi");
+const favoriHata = document.getElementById("favori-hata");
+
+// localStorage'dan favori listesini okur (yoksa boş liste döner)
+function favorileriOku() {
+  try {
+    return JSON.parse(localStorage.getItem(FAVORI_ANAHTARI)) || [];
+  } catch (hata) {
+    return [];
+  }
+}
+
+// Favori listesini localStorage'a yazar
+function favorileriKaydet(liste) {
+  localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(liste));
+}
+
+// Listeyi ekrana çizer (DOM ile)
+function favorileriListele() {
+  const favoriler = favorileriOku();
+  favoriListesi.innerHTML = "";
+
+  if (favoriler.length === 0) {
+    const bos = document.createElement("li");
+    bos.className = "bos-liste";
+    bos.textContent = "Henüz favori şehir eklemediniz.";
+    favoriListesi.appendChild(bos);
+    return;
+  }
+
+  favoriler.forEach(function (favori) {
+    const oge = document.createElement("li");
+
+    const bilgi = document.createElement("div");
+    bilgi.className = "favori-bilgi";
+
+    const baslik = document.createElement("strong");
+    baslik.textContent = favori.sehir;
+
+    const not = document.createElement("span");
+    not.textContent = favori.not ? favori.not : "Not yok";
+
+    const tarih = document.createElement("small");
+    tarih.textContent = "Eklenme: " + favori.tarih;
+
+    bilgi.appendChild(baslik);
+    bilgi.appendChild(not);
+    bilgi.appendChild(tarih);
+
+    const silButonu = document.createElement("button");
+    silButonu.type = "button";
+    silButonu.className = "sil-butonu";
+    silButonu.textContent = "Sil";
+    silButonu.addEventListener("click", function () {
+      favoriSil(favori.id);
+    });
+
+    oge.appendChild(bilgi);
+    oge.appendChild(silButonu);
+    favoriListesi.appendChild(oge);
+  });
+}
+
+// Verilen id'ye sahip favoriyi siler
+function favoriSil(id) {
+  const yeniListe = favorileriOku().filter(function (favori) {
+    return favori.id !== id;
+  });
+  favorileriKaydet(yeniListe);
+  favorileriListele();
+}
+
+// Bu kod sadece favori formu olan sayfada (favoriler.html) çalışsın
+if (favoriFormu) {
+  favorileriListele();   // sayfa açılınca kayıtlı favorileri göster
+
+  favoriFormu.addEventListener("submit", function (olay) {
+    olay.preventDefault();
+
+    const sehir = document.getElementById("favori-sehir").value.trim();
+    const not = document.getElementById("favori-not").value.trim();
+
+    if (sehir === "") {
+      favoriHata.textContent = "Lütfen bir şehir adı yazın.";
+      favoriHata.hidden = false;
+      return;
+    }
+
+    const favoriler = favorileriOku();
+
+    const varMi = favoriler.some(function (favori) {
+      return favori.sehir.toLocaleLowerCase("tr-TR") === sehir.toLocaleLowerCase("tr-TR");
+    });
+
+    if (varMi) {
+      favoriHata.textContent = "Bu şehir zaten favorilerde.";
+      favoriHata.hidden = false;
+      return;
+    }
+
+    favoriler.push({
+      id: Date.now(),
+      sehir: sehir,
+      not: not,
+      tarih: new Date().toLocaleDateString("tr-TR")
+    });
+
+    favorileriKaydet(favoriler);
+    favoriHata.hidden = true;
+    favoriFormu.reset();
+    favorileriListele();
+  });
+}
