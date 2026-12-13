@@ -168,13 +168,20 @@ if (tahminFormu) {
   });
 }
 
-// Hafta 6: favori şehirler ekleme, listeleme, silme ve localStorage (favoriler.html)
+// Hafta 6-7: favori şehirler ekleme, listeleme, güncelleme, silme ve localStorage favoriler.html icin
 
 const FAVORI_ANAHTARI = "favoriler";
+const SEHIR_DESENI = /^[A-Za-zÇĞİÖŞÜçğıöşü\s'-]{2,50}$/;
 
 const favoriFormu = document.getElementById("favori-formu");
 const favoriListesi = document.getElementById("favori-listesi");
 const favoriHata = document.getElementById("favori-hata");
+const favoriSehirInput = document.getElementById("favori-sehir");
+const favoriNotInput = document.getElementById("favori-not");
+const favoriButon = document.getElementById("favori-buton");
+const favoriIptal = document.getElementById("favori-iptal");
+
+let duzenlenenId = null;   // null ise ekleme modu, doluysa güncelleme modu
 
 // localStorage'dan favori listesini okur (yoksa boş liste döner)
 function favorileriOku() {
@@ -188,6 +195,39 @@ function favorileriOku() {
 // Favori listesini localStorage'a yazar
 function favorileriKaydet(liste) {
   localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(liste));
+}
+
+// Form girişlerini kontrol eder, hata varsa mesajı döndürür (yoksa boş metin)
+function favoriDogrula(sehir, not) {
+  if (sehir === "") {
+    return "Lütfen bir şehir adı yazın.";
+  }
+  if (!SEHIR_DESENI.test(sehir)) {
+    return "Şehir adı 2-50 karakter olmalı ve sadece harf içermelidir.";
+  }
+  if (not.length > 100) {
+    return "Not en fazla 100 karakter olabilir.";
+  }
+  return "";
+}
+
+// Formu güncelleme moduna alır
+function duzenlemeyiBaslat(favori) {
+  duzenlenenId = favori.id;
+  favoriSehirInput.value = favori.sehir;
+  favoriNotInput.value = favori.not;
+  favoriButon.textContent = "Güncelle";
+  favoriIptal.hidden = false;
+  favoriHata.hidden = true;
+  favoriSehirInput.focus();
+}
+
+// Formu tekrar ekleme moduna alır
+function duzenlemeyiBitir() {
+  duzenlenenId = null;
+  favoriFormu.reset();
+  favoriButon.textContent = "Ekle";
+  favoriIptal.hidden = true;
 }
 
 // Listeyi ekrana çizer (DOM ile)
@@ -222,6 +262,17 @@ function favorileriListele() {
     bilgi.appendChild(not);
     bilgi.appendChild(tarih);
 
+    const butonlar = document.createElement("div");
+    butonlar.className = "butonlar";
+
+    const duzenleButonu = document.createElement("button");
+    duzenleButonu.type = "button";
+    duzenleButonu.className = "duzenle-butonu";
+    duzenleButonu.textContent = "Düzenle";
+    duzenleButonu.addEventListener("click", function () {
+      duzenlemeyiBaslat(favori);
+    });
+
     const silButonu = document.createElement("button");
     silButonu.type = "button";
     silButonu.className = "sil-butonu";
@@ -230,8 +281,11 @@ function favorileriListele() {
       favoriSil(favori.id);
     });
 
+    butonlar.appendChild(duzenleButonu);
+    butonlar.appendChild(silButonu);
+
     oge.appendChild(bilgi);
-    oge.appendChild(silButonu);
+    oge.appendChild(butonlar);
     favoriListesi.appendChild(oge);
   });
 }
@@ -242,6 +296,10 @@ function favoriSil(id) {
     return favori.id !== id;
   });
   favorileriKaydet(yeniListe);
+
+  if (duzenlenenId === id) {   // silinen favori düzenleniyorsa formu sıfırla
+    duzenlemeyiBitir();
+  }
   favorileriListele();
 }
 
@@ -249,22 +307,30 @@ function favoriSil(id) {
 if (favoriFormu) {
   favorileriListele();   // sayfa açılınca kayıtlı favorileri göster
 
+  favoriIptal.addEventListener("click", function () {
+    duzenlemeyiBitir();
+    favoriHata.hidden = true;
+  });
+
   favoriFormu.addEventListener("submit", function (olay) {
     olay.preventDefault();
 
-    const sehir = document.getElementById("favori-sehir").value.trim();
-    const not = document.getElementById("favori-not").value.trim();
+    const sehir = favoriSehirInput.value.trim();
+    const not = favoriNotInput.value.trim();
 
-    if (sehir === "") {
-      favoriHata.textContent = "Lütfen bir şehir adı yazın.";
+    const hataMetni = favoriDogrula(sehir, not);
+    if (hataMetni !== "") {
+      favoriHata.textContent = hataMetni;
       favoriHata.hidden = false;
       return;
     }
 
     const favoriler = favorileriOku();
 
+    // Aynı şehir var mı? (düzenlenen kayıt kendisiyle karşılaştırılmaz)
     const varMi = favoriler.some(function (favori) {
-      return favori.sehir.toLocaleLowerCase("tr-TR") === sehir.toLocaleLowerCase("tr-TR");
+      return favori.id !== duzenlenenId &&
+        favori.sehir.toLocaleLowerCase("tr-TR") === sehir.toLocaleLowerCase("tr-TR");
     });
 
     if (varMi) {
@@ -273,16 +339,72 @@ if (favoriFormu) {
       return;
     }
 
-    favoriler.push({
-      id: Date.now(),
-      sehir: sehir,
-      not: not,
-      tarih: new Date().toLocaleDateString("tr-TR")
-    });
+    if (duzenlenenId !== null) {
+      // GÜNCELLEME
+      const hedef = favoriler.find(function (favori) {
+        return favori.id === duzenlenenId;
+      });
+      if (hedef) {
+        hedef.sehir = sehir;
+        hedef.not = not;
+      }
+      duzenlemeyiBitir();
+    } else {
+      // EKLEME
+      favoriler.push({
+        id: Date.now(),
+        sehir: sehir,
+        not: not,
+        tarih: new Date().toLocaleDateString("tr-TR")
+      });
+      favoriFormu.reset();
+    }
 
     favorileriKaydet(favoriler);
     favoriHata.hidden = true;
-    favoriFormu.reset();
     favorileriListele();
+  });
+}
+
+// Hafta 7:geri bildirim formu doğrulaması hakkinda icin 
+
+const EPOSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const geriBildirimFormu = document.getElementById("geri-bildirim-formu");
+const geriBildirimHata = document.getElementById("geri-bildirim-hata");
+const geriBildirimBasari = document.getElementById("geri-bildirim-basari");
+
+// Bu kod sadece geri bildirim formu olan sayfada hakkinda.html icin çalışsın
+if (geriBildirimFormu) {
+  geriBildirimFormu.addEventListener("submit", function (olay) {
+    olay.preventDefault();
+
+    const ad = document.getElementById("ad").value.trim();
+    const eposta = document.getElementById("eposta").value.trim();
+    const mesaj = document.getElementById("mesaj").value.trim();
+
+    geriBildirimBasari.hidden = true;
+
+    let hataMetni = "";
+    if (ad.length < 2) {
+      hataMetni = "Ad en az 2 karakter olmalı.";
+    } else if (!EPOSTA_DESENI.test(eposta)) {
+      hataMetni = "Geçerli bir e-posta adresi yazın.";
+    } else if (mesaj.length < 10) {
+      hataMetni = "Mesaj en az 10 karakter olmalı.";
+    } else if (mesaj.length > 500) {
+      hataMetni = "Mesaj en fazla 500 karakter olabilir.";
+    }
+
+    if (hataMetni !== "") {
+      geriBildirimHata.textContent = hataMetni;
+      geriBildirimHata.hidden = false;
+      return;
+    }
+
+    geriBildirimHata.hidden = true;
+    geriBildirimBasari.textContent = "Teşekkürler " + ad + ", geri bildiriminiz alındı.";
+    geriBildirimBasari.hidden = false;
+    geriBildirimFormu.reset();
   });
 }

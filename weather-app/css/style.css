@@ -296,3 +296,73 @@ footer {
   justify-content: center;
   color: var(--soluk-yazi);
 }
+
+/*Hafta 7:düzenleme, iptal, başarı mesajı, geri bildirim formu */
+.butonlar {
+  display: flex;
+  gap: 8px;
+}
+
+.duzenle-butonu {
+  padding: 8px 16px;
+  color: var(--koyu-renk);
+  background: #dbeafe;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.duzenle-butonu:hover {
+  background: #bfdbfe;
+}
+
+#favori-formu #favori-iptal {
+  color: var(--yazi-renk);
+  background: #e5e7eb;
+}
+
+#favori-formu #favori-iptal:hover {
+  background: #d1d5db;
+}
+
+.basari {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 10px;
+}
+
+#geri-bildirim-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#geri-bildirim-formu label {
+  font-weight: bold;
+}
+
+#geri-bildirim-formu input,
+#geri-bildirim-formu textarea {
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#geri-bildirim-formu button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#geri-bildirim-formu button:hover {
+  background: var(--koyu-renk);
+}
