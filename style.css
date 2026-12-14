@@ -1,0 +1,368 @@
+:root {
+  --ana-renk: #2563eb;
+  --koyu-renk: #1e3a8a;
+  --arka-plan: #eef4ff;
+  --yazi-renk: #1f2937;
+  --soluk-yazi: #6b7280;
+  --kose: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  color: var(--yazi-renk);
+  background: var(--arka-plan);
+}
+
+
+header {
+  background: var(--koyu-renk);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+nav a:hover {
+  background: var(--ana-renk);
+}
+
+
+main {
+  flex: 1; /* main header ve footerdan arta kalan boşlukları doldurur*/
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+h2 {
+  margin: 0 0 12px; /*marign bottomda yazılabilirdi*/
+  color: var(--koyu-renk);
+}
+
+#arama-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#arama-formu label {
+  flex-basis: 100%; /* o satırı tamamen kapla*/
+  font-weight: bold;
+}
+
+#arama-formu input {
+  flex: 1; /*satırdaki boş yerleri doldur*/
+  min-width: 160px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#arama-formu button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#arama-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+#hava-karti {
+  padding: 24px;/*padding:24px 24px 24px 24px ile aynı şeydir*/
+  text-align: center;
+  background: #ffffff;
+  border-radius: var(--kose);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+}
+
+#sehir-adi {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+#sicaklik {
+  margin: 12px 0 4px;
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--ana-renk);
+}
+
+#aciklama {
+  margin: 0 0 16px;
+  color: var(--soluk-yazi);
+}
+
+.detaylar {
+  display: grid; /*ızgara düzeni açar*/
+  grid-template-columns: 1fr 1fr; /*ve iki tane değer olacağı için iki tane fr yazılır 2 sütun dolarsa alt satıra geçer*/
+  gap: 12px;
+}
+
+.detaylar p {
+  margin: 0;
+  padding: 12px;
+  background: var(--arka-plan);
+  border-radius: 10px;
+}
+
+footer {
+  padding: 16px;
+  text-align: center;
+  color: #ffffff;
+  background: var(--koyu-renk);
+}
+
+.hata {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 10px;
+}
+
+#tahmin-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#tahmin-formu label {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+
+#tahmin-formu input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#tahmin-formu button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#tahmin-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+#tahmin-baslik {
+  margin: 16px 0 8px;
+  color: var(--koyu-renk);
+}
+
+#tahmin-tablosu {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: var(--kose);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+}
+
+#tahmin-tablosu th,
+#tahmin-tablosu td {
+  padding: 12px;
+  text-align: center;
+}
+
+#tahmin-tablosu th {
+  color: #ffffff;
+  background: var(--koyu-renk);
+}
+
+#tahmin-tablosu tbody tr:nth-child(even) {
+  background: var(--arka-plan);
+}
+
+/*Hafta 6: favori formu ve listesi */
+#favori-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#favori-formu label {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+
+#favori-formu input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#favori-formu button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#favori-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+#favori-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#favori-listesi li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border-radius: var(--kose);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+}
+
+.favori-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.favori-bilgi small {
+  color: var(--soluk-yazi);
+}
+
+.sil-butonu {
+  padding: 8px 16px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sil-butonu:hover {
+  background: #fecaca;
+}
+
+#favori-listesi .bos-liste {
+  justify-content: center;
+  color: var(--soluk-yazi);
+}
+
+/*Hafta 7:düzenleme, iptal, başarı mesajı, geri bildirim formu */
+.butonlar {
+  display: flex;
+  gap: 8px;
+}
+
+.duzenle-butonu {
+  padding: 8px 16px;
+  color: var(--koyu-renk);
+  background: #dbeafe;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.duzenle-butonu:hover {
+  background: #bfdbfe;
+}
+
+#favori-formu #favori-iptal {
+  color: var(--yazi-renk);
+  background: #e5e7eb;
+}
+
+#favori-formu #favori-iptal:hover {
+  background: #d1d5db;
+}
+
+.basari {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 10px;
+}
+
+#geri-bildirim-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#geri-bildirim-formu label {
+  font-weight: bold;
+}
+
+#geri-bildirim-formu input,
+#geri-bildirim-formu textarea {
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#geri-bildirim-formu button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#geri-bildirim-formu button:hover {
+  background: var(--koyu-renk);
+}
