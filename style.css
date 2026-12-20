@@ -366,3 +366,101 @@ footer {
 #geri-bildirim-formu button:hover {
   background: var(--koyu-renk);
 }
+
+/* Hafta 8: ayarlar formu */
+#ayar-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ayar-formu fieldset {
+  display: flex;
+  gap: 20px;
+  padding: 12px 16px;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#ayar-formu legend {
+  padding: 0 6px;
+  font-weight: bold;
+}
+
+#ayar-formu > label { /*sadece formun hemen altındaki labeli seçer*/
+  font-weight: bold;
+}
+
+#ayar-formu input[type="text"] {
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #c7d7fe;
+  border-radius: var(--kose);
+}
+
+#ayar-formu button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--ana-renk);
+  border: none;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+
+#ayar-formu button:hover {
+  background: var(--koyu-renk);
+}
+
+/* Hafta 8: mobil uyumluluk (medya sorguları) */
+@media (max-width: 600px) {
+  nav {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  nav a {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  main {
+    padding: 16px 12px;
+  }
+
+  #sicaklik {
+    font-size: 2.8rem;
+  }
+
+  .detaylar {
+    grid-template-columns: 1fr;
+  }
+
+  #arama-formu button,
+  #tahmin-formu button,
+  #favori-formu button,
+  #ayar-formu button,
+  #geri-bildirim-formu button {
+    width: 100%;
+  }
+
+  #tahmin-tablosu th,
+  #tahmin-tablosu td {
+    padding: 8px 4px;
+    font-size: 0.85rem;
+  }
+
+  #favori-listesi li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .butonlar {
+    width: 100%;
+  }
+
+  .butonlar button {
+    flex: 1;
+  }
+}

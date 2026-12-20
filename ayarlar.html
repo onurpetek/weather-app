@@ -19,16 +19,18 @@
   <main>
 <section>
     <h2>Ayarlar</h2>
-    <form id="ayar-formu">
-      <fieldset>
-        <legend>Sıcaklık birimi</legend>
-        <label><input type="radio" name="birim" value="metric" checked> °C</label>
-        <label><input type="radio" name="birim" value="imperial"> °F</label>
-      </fieldset>
-      <label for="varsayilan-sehir">Varsayılan şehir</label>
-      <input type="text" id="varsayilan-sehir" name="varsayilan-sehir">
-      <button type="submit">Kaydet</button>
-    </form>
+  <form id="ayar-formu">
+    <fieldset>
+      <legend>Sıcaklık birimi</legend>
+      <label><input type="radio" name="birim" value="metric" checked> °C</label>
+      <label><input type="radio" name="birim" value="imperial"> °F</label>
+    </fieldset>
+    <label for="varsayilan-sehir">Varsayılan şehir</label>
+    <input type="text" id="varsayilan-sehir" name="varsayilan-sehir">
+    <button type="submit">Kaydet</button>
+  </form>
+  <p id="ayar-hata" class="hata" hidden></p>
+  <p id="ayar-basari" class="basari" hidden></p>
   </section>
   </main>
   <footer>

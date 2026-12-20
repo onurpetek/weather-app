@@ -1,3 +1,31 @@
+// Hafta 8: ayarlar (sıcaklık birimi ve varsayılan şehir) localStorage da saklanır
+
+const AYAR_ANAHTARI = "ayarlar";
+const VARSAYILAN_AYAR = { birim: "metric", sehir: "" };
+
+// Kayıtlı ayarları okur, kayıt yoksa varsayılan ayarları döndürür
+function ayarlariOku() {
+  try {
+    const kayit = JSON.parse(localStorage.getItem(AYAR_ANAHTARI));
+    return Object.assign({}, VARSAYILAN_AYAR, kayit);
+  } catch (hata) {
+    return Object.assign({}, VARSAYILAN_AYAR);
+  }
+}
+
+// Ayarları localStorage a yazar
+function ayarlariKaydet(ayar) {
+  localStorage.setItem(AYAR_ANAHTARI, JSON.stringify(ayar));
+}
+
+// API den hep Celsius gelir, seçili birime göre °C ya da °F yazısına çevirir
+function sicaklikYaz(celsius) {
+  if (ayarlariOku().birim === "imperial") {
+    return Math.round(celsius * 9 / 5 + 32) + " °F";
+  }
+  return Math.round(celsius) + " °C";
+}
+
 const API_URL = "https://api.openweathermap.org/data/2.5/weather";
 
 const aramaFormu = document.getElementById("arama-formu");
@@ -30,7 +58,7 @@ function kartiGuncelle(veri) {
   const aciklama = veri.weather[0].description; 
 
   document.getElementById("sehir-adi").textContent = veri.name;
-  document.getElementById("sicaklik").textContent = Math.round(veri.main.temp) + " °C";
+  document.getElementById("sicaklik").textContent = sicaklikYaz(veri.main.temp);
   document.getElementById("aciklama").textContent =
     aciklama.charAt(0).toUpperCase() + aciklama.slice(1);/*slice :ilk harften sonrası olduğu gibi yazılır */
   document.getElementById("nem").textContent = "Nem: " + veri.main.humidity + "%";
@@ -47,8 +75,26 @@ function hataTemizle() {
   hataMesaji.hidden = true;
 }
 
+// Hafta 8: arama işini ayrı fonksiyona aldım, hem form hem varsayılan şehir bunu kullanır
+async function sehirAra(sehir) {
+  hataTemizle();
+  document.getElementById("aciklama").textContent = "Yükleniyor...";
+
+  try {
+    const veri = await havaDurumuGetir(sehir);
+    kartiGuncelle(veri);
+  } catch (hata) {
+    if (hata instanceof TypeError) {/*instanceof TypeError: fetch, internet yoksa ya da sunucuya hiç ulaşılamıyorsa TypeError fırlatır. Bu yüzden bu tür hata gelirse "İnternet bağlantınızı kontrol edin." yazılır. */
+      hataGoster("İnternet bağlantınızı kontrol edin.");
+    } else {
+      hataGoster(hata.message);
+    }
+    document.getElementById("aciklama").textContent = "--";
+  }
+}
+
 if (aramaFormu) { /*enter a bastığımzda yapılan olaylar */
-  aramaFormu.addEventListener("submit", async function (olay) {
+  aramaFormu.addEventListener("submit", function (olay) {
     olay.preventDefault();/*sayfayı yenilemeyi engeller */
 
     const sehir = sehirInput.value.trim();/*trim baştaki sondaki boşlukları siler */
@@ -58,21 +104,15 @@ if (aramaFormu) { /*enter a bastığımzda yapılan olaylar */
       return;
     }
 
-    hataTemizle();
-    document.getElementById("aciklama").textContent = "Yükleniyor...";
-
-    try {
-      const veri = await havaDurumuGetir(sehir);
-      kartiGuncelle(veri);
-    } catch (hata) {
-      if (hata instanceof TypeError) {/*instanceof TypeError: fetch, internet yoksa ya da sunucuya hiç ulaşılamıyorsa TypeError fırlatır. Bu yüzden bu tür hata gelirse "İnternet bağlantınızı kontrol edin." yazılır. */
-        hataGoster("İnternet bağlantınızı kontrol edin.");
-      } else {
-        hataGoster(hata.message);
-      }
-      document.getElementById("aciklama").textContent = "--";
-    }
+    sehirAra(sehir);
   });
+
+  // Hafta 8: ayarlarda varsayılan şehir varsa sayfa açılınca otomatik gösterilir
+  const ayar = ayarlariOku();
+  if (ayar.sehir !== "") {
+    sehirInput.value = ayar.sehir;
+    sehirAra(ayar.sehir);
+  }
 }
 
 // tahmin.html nin 
@@ -124,7 +164,7 @@ function tabloyuDoldur(liste) { /*liste tahmin JSON undaki veri.list dizisidir *
 
     const degerler = [
       tarih,
-      Math.round(oge.main.temp) + " °C",
+      sicaklikYaz(oge.main.temp),
       aciklama.charAt(0).toUpperCase() + aciklama.slice(1),
       "%" + oge.main.humidity
     ];
@@ -140,6 +180,12 @@ function tabloyuDoldur(liste) { /*liste tahmin JSON undaki veri.list dizisidir *
 }
 
 if (tahminFormu) {
+  // Hafta 8: ayarlarda varsayılan şehir varsa şehir kutusuna yazılır
+  const tahminAyar = ayarlariOku();
+  if (tahminAyar.sehir !== "") {
+    document.getElementById("tahmin-sehir").value = tahminAyar.sehir;
+  }
+
   tahminFormu.addEventListener("submit", async function (olay) {
     olay.preventDefault(); //sayfanın yeniden yüklenmesini engeller
 
@@ -406,5 +452,46 @@ if (geriBildirimFormu) {
     geriBildirimBasari.textContent = "Teşekkürler " + ad + ", geri bildiriminiz alındı.";
     geriBildirimBasari.hidden = false;
     geriBildirimFormu.reset();
+  });
+}
+
+// Hafta 8: ayarlar sayfası ayarlar.html icin
+
+const AYAR_SEHIR_DESENI = /^[A-Za-zÇĞİÖŞÜçğıöşü\s'-]{2,50}$/;
+
+const ayarFormu = document.getElementById("ayar-formu");
+const ayarHata = document.getElementById("ayar-hata");
+const ayarBasari = document.getElementById("ayar-basari");
+
+// Bu kod sadece ayar formu olan sayfada ayarlar.html icin çalışsın
+if (ayarFormu) {
+  // Sayfa açılınca kayıtlı ayarları forma yaz
+  const kayitli = ayarlariOku();
+  const secili = ayarFormu.querySelector('input[name="birim"][value="' + kayitli.birim + '"]');
+  if (secili) {
+    secili.checked = true;
+  }
+  document.getElementById("varsayilan-sehir").value = kayitli.sehir;
+
+  ayarFormu.addEventListener("submit", function (olay) {
+    olay.preventDefault();
+
+    const birim = ayarFormu.querySelector('input[name="birim"]:checked').value;
+    const sehir = document.getElementById("varsayilan-sehir").value.trim();
+
+    ayarBasari.hidden = true;
+
+    // Varsayılan şehir isteğe bağlı, ama yazıldıysa geçerli olmalı
+    if (sehir !== "" && !AYAR_SEHIR_DESENI.test(sehir)) {
+      ayarHata.textContent = "Şehir adı 2-50 karakter olmalı ve sadece harf içermelidir.";
+      ayarHata.hidden = false;
+      return;
+    }
+
+    ayarlariKaydet({ birim: birim, sehir: sehir });
+
+    ayarHata.hidden = true;
+    ayarBasari.textContent = "Ayarlar kaydedildi.";
+    ayarBasari.hidden = false;
   });
 }
