@@ -21,11 +21,6 @@
 ## Teknolojiler
 HTML, CSS, JavaScript, OpenWeatherMap API, localStorage
 
-## Kurulum
-1. `config.example.js` dosyasını `config.js` olarak kopyala.
-2. İçine kendi OpenWeatherMap API anahtarını yaz.
-3. `index.html` dosyasını tarayıcıda aç.
-
 ## Ders
 BLM2537 Ağ Tabanlı Programlamaya Giriş – Dönem Projesi (2026–2027 Güz)
 
